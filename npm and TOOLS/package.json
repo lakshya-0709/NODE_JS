@@ -1,0 +1,17 @@
+{
+  "name": "npm-package",
+  "version": "1.0.0",
+  "description": "learnabout npm and nodemon",
+  "license": "ISC",
+  "author": "GL",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon app.js",
+    "start pls": "nodemon app.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
