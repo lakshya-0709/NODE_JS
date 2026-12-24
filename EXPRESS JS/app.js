@@ -1,5 +1,7 @@
 //const http = require('http');
 const express = require('express')
+const bodyParser=require('body-parser')
+const fs=require('fs')
 const app = express();
 
 app.get("/",(req,res,next)=>{
@@ -17,13 +19,22 @@ app.get("/contacts-details",(req,res,next)=>{
         <input type="submit">
         </form>`);
 })
+//just before post method
+app.use(bodyParser.urlencoded({extended:false}));
 app.post("/contacts-details",(req,res,next)=>{
-    console.log("3rd middleware",req.url,req.method)
+    console.log("handling",req.url,req.method)
+    next();
+})
+app.post("/contacts-details",(req,res,next)=>{
+    console.log("3rd middleware",req.url,req.method,req.body);
+    fs.writeFileSync('contacts.txt',`mobile-no : ${req.body['mobile-no']} , email : ${req.body.email}`)
     res.send(`your details submitted successfully`)
 })
 app.use("/",(req,res,next)=>{
     console.log("another middleware",req.url,req.method);
-    res.send(`<p>WELCOME </p>`)
+    res.send(`<p>WELCOME </p>
+        <a href="/contacts-details">click to add info</a>
+        `)
 })
 
 //const requestHandler = require('./user');
